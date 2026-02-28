@@ -33,7 +33,6 @@ public class AuthServiceImpl implements AuthService {
         }
 
         User user = User.builder()
-                .id(UUID.randomUUID())
                 .username(request.getUsername())
                 .email(request.getEmail())
                 .passwordHash(passwordEncoder.encode(request.getPassword()))

@@ -19,13 +19,6 @@ public class GlobalExceptionHandler {
         return ResponseEntity.ok(GeneralResponse.fromHttpStatus(HttpStatus.BAD_REQUEST));
     }
 
-    @ExceptionHandler({MethodArgumentNotValidException.class})
-    public ResponseEntity<GeneralResponse<?>> handleMethodArgumentNotValidException(MethodArgumentNotValidException e) {
-        log.error("[handleMethodArgumentNotValidException] - error : ", e);
-        String errMsg = e.getBindingResult().getAllErrors().getFirst().getDefaultMessage();
-        return ResponseEntity.ok(GeneralResponse.error(HttpStatus.BAD_REQUEST.value(), errMsg));
-    }
-
     @ExceptionHandler({ResponseException.class})
     public ResponseEntity<GeneralResponse<?>> handleResponseException(ResponseException e) {
         log.error("[handleResponseException] - error : ", e);

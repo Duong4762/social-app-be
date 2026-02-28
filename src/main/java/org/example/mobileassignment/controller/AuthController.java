@@ -17,7 +17,6 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
-    @ResponseStatus(HttpStatus.CREATED)
     public GeneralResponse<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
         UserResponse userResponse = authService.register(request);
         return GeneralResponse.success(HttpStatus.CREATED.value(), "User registered successfully", userResponse);

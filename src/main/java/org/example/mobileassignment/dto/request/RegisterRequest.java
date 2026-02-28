@@ -22,6 +22,7 @@ public class RegisterRequest {
     @Size(min = 6, message = "Password must be at least 6 characters")
     private String password;
 
+    @NotBlank(message = "Full name is required")
     private String fullName;
 
     private String gender;
