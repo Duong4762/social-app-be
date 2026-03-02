@@ -2,7 +2,9 @@ package org.example.mobileassignment.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.example.mobileassignment.dto.request.LoginRequest;
 import org.example.mobileassignment.dto.request.RegisterRequest;
+import org.example.mobileassignment.dto.response.AuthResponse;
 import org.example.mobileassignment.dto.response.GeneralResponse;
 import org.example.mobileassignment.dto.response.UserResponse;
 import org.example.mobileassignment.service.AuthService;
@@ -20,5 +22,11 @@ public class AuthController {
     public GeneralResponse<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
         UserResponse userResponse = authService.register(request);
         return GeneralResponse.success(HttpStatus.CREATED.value(), "User registered successfully", userResponse);
+    }
+
+    @PostMapping("/login")
+    public GeneralResponse<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
+        AuthResponse authResponse = authService.login(request);
+        return GeneralResponse.success(HttpStatus.OK.value(), "Login successfully", authResponse);
     }
 }
