@@ -31,6 +31,9 @@ public class Message {
     @Column(name = "message_type", length = 50)
     private String messageType = "TEXT";
 
+    @Column(name = "replied_message_id")
+    private UUID repliedMessageId;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
