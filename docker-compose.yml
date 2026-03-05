@@ -9,6 +9,7 @@ services:
       POSTGRES_DB: social-app-db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
+      PGTZ: Asia/Ho_Chi_Minh
     ports:
       - "5432:5432"
     volumes:

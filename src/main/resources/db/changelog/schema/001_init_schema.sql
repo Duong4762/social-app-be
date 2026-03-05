@@ -1,6 +1,3 @@
---liquibase formatted sql
-
---changeset author:1
 CREATE TABLE IF NOT EXISTS public.users (
     id UUID PRIMARY KEY,
     username VARCHAR(255) UNIQUE NOT NULL,
