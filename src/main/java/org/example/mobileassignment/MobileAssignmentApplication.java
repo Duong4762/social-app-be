@@ -8,9 +8,9 @@ import java.util.TimeZone;
 @SpringBootApplication
 public class MobileAssignmentApplication {
 
-    public static void main(String[] args) {
-        TimeZone.setDefault(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
-        SpringApplication.run(MobileAssignmentApplication.class, args);
-    }
+        public static void main(String[] args) {
+                TimeZone.setDefault(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
+                SpringApplication.run(MobileAssignmentApplication.class, args);
+        }
 
 }

@@ -36,21 +36,27 @@ public class ConversationServiceImpl implements ConversationService {
     @Transactional
     public UUID sendMessage(MessageRequest request) {
         if (request.getReceiverId() == null && request.getConversationId() == null) {
-            throw new ResponseException(HttpStatus.BAD_REQUEST) {{
-                setMessage("Either receiverId or conversationId must be provided");
-            }};
+            throw new ResponseException(HttpStatus.BAD_REQUEST) {
+                {
+                    setMessage("Either receiverId or conversationId must be provided");
+                }
+            };
         }
 
         if (HARDCODED_SENDER_ID.equals(request.getReceiverId())) {
-            throw new ResponseException(HttpStatus.BAD_REQUEST) {{
-                setMessage("Cannot send message to yourself");
-            }};
+            throw new ResponseException(HttpStatus.BAD_REQUEST) {
+                {
+                    setMessage("Cannot send message to yourself");
+                }
+            };
         }
 
         if (request.getContent() == null || request.getContent().isBlank()) {
-            throw new ResponseException(HttpStatus.BAD_REQUEST) {{
-                setMessage("Message content must not be empty");
-            }};
+            throw new ResponseException(HttpStatus.BAD_REQUEST) {
+                {
+                    setMessage("Message content must not be empty");
+                }
+            };
         }
 
         UUID conversationId;
@@ -63,16 +69,21 @@ public class ConversationServiceImpl implements ConversationService {
 
             boolean exists = conversationRepository.existsById(conversationId);
             if (!exists) {
-                throw new ResponseException(HttpStatus.NOT_FOUND) {{
-                    setMessage("Conversation not found with id: " + conversationId);
-                }};
+                throw new ResponseException(HttpStatus.NOT_FOUND) {
+                    {
+                        setMessage("Conversation not found with id: " + conversationId);
+                    }
+                };
             }
 
-            boolean isMember = conversationMemberRepository.existsByConversationIdAndUserId(conversationId, HARDCODED_SENDER_ID);
+            boolean isMember = conversationMemberRepository.existsByConversationIdAndUserId(conversationId,
+                    HARDCODED_SENDER_ID);
             if (!isMember) {
-                throw new ResponseException(HttpStatus.FORBIDDEN) {{
-                    setMessage("You are not a member of this conversation");
-                }};
+                throw new ResponseException(HttpStatus.FORBIDDEN) {
+                    {
+                        setMessage("You are not a member of this conversation");
+                    }
+                };
             }
         }
 
@@ -80,9 +91,11 @@ public class ConversationServiceImpl implements ConversationService {
             boolean repliedExists = messageRepository.existsByIdAndConversationId(
                     request.getRepliedMessageId(), conversationId);
             if (!repliedExists) {
-                throw new ResponseException(HttpStatus.BAD_REQUEST) {{
-                    setMessage("Replied message not found in this conversation");
-                }};
+                throw new ResponseException(HttpStatus.BAD_REQUEST) {
+                    {
+                        setMessage("Replied message not found in this conversation");
+                    }
+                };
             }
         }
 
@@ -101,29 +114,37 @@ public class ConversationServiceImpl implements ConversationService {
 
     @Override
     public List<MessageDto> getHistory(UUID conversationId, int size, LocalDateTime cursorTime) {
-        
+
         if (conversationId == null) {
-            throw new ResponseException(HttpStatus.BAD_REQUEST) {{
-                setMessage("conversationId must not be null");
-            }};
+            throw new ResponseException(HttpStatus.BAD_REQUEST) {
+                {
+                    setMessage("conversationId must not be null");
+                }
+            };
         }
 
         boolean exists = conversationRepository.existsById(conversationId);
         if (!exists) {
-            throw new ResponseException(HttpStatus.NOT_FOUND) {{
-                setMessage("Conversation not found with id: " + conversationId);
-            }};
+            throw new ResponseException(HttpStatus.NOT_FOUND) {
+                {
+                    setMessage("Conversation not found with id: " + conversationId);
+                }
+            };
         }
 
         if (size <= 0) {
-            throw new ResponseException(HttpStatus.BAD_REQUEST) {{
-                setMessage("Size must be greater than 0");
-            }};
+            throw new ResponseException(HttpStatus.BAD_REQUEST) {
+                {
+                    setMessage("Size must be greater than 0");
+                }
+            };
         }
         if (size > MAX_SIZE) {
-            throw new ResponseException(HttpStatus.BAD_REQUEST) {{
-                setMessage("Size must not exceed " + MAX_SIZE);
-            }};
+            throw new ResponseException(HttpStatus.BAD_REQUEST) {
+                {
+                    setMessage("Size must not exceed " + MAX_SIZE);
+                }
+            };
         }
 
         List<Object[]> rows = messageRepository.findHistory(conversationId, cursorTime, size);
@@ -136,8 +157,7 @@ public class ConversationServiceImpl implements ConversationService {
                 .repliedMessageId(row[5] != null ? UUID.fromString(row[5].toString()) : null)
                 .repliedMessageContent(row[6] != null ? row[6].toString() : null)
                 .createdAt(row[7] != null ? (LocalDateTime) row[7] : null)
-                .build()
-        ).toList();
+                .build()).toList();
     }
 
     private UUID createDirectConversation(UUID senderId, UUID receiverId) {
